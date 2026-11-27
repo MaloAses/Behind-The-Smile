@@ -388,6 +388,11 @@ screen main_menu():
             action ShowMenu("load")  
             #hover_sound "audio/boton.mp3"
 
+        imagebutton:
+            idle "/gui/gallery_idle.png"
+            hover "/gui/gallery_hover.png"
+            action ShowMenu("galeria")
+
         imagebutton:  
             idle "/gui/options_idle.png"  
             hover "/gui/options_hover.png"  

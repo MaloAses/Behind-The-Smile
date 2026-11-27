@@ -9,7 +9,7 @@
         "¿Eres mayor de 18 años y deseas continuar?"
 
         "Sí.":
-            return # Apaga el splashscreen y abre el Menú Principal
+            return
 
         "No, vete a jugar Minecraft.":
             $ renpy.quit()
@@ -23,13 +23,15 @@ label start:
 
     if nombre_ingresado:
         $ nombre_prota = nombre_ingresado
-
+        
+        label escena_manana:
         play music "audio/musica/Rainy Morning.mp3"
     "La mañana apenas comenzaba. Los primeros rayos del sol entraban por la ventana, anunciando el inicio de un nuevo día\npara [nombre_prota]."
 
     scene habitacion manana
     show ela happy2
     ela "Haa... qué bonito amaneció hoy."
+    $ desbloquear("despertar")
     ela "Y lo mejor de todo es que no tengo nada que hacer..."
     hide ela happy2
 
@@ -37,6 +39,7 @@ label start:
     "Lo que ella no recordaba era un pequeño detalle..."
     "Hoy era su primer día de clases."
     stop music fadeout 0.5
+    $ renpy.end_replay()
 
 transform carrera_panico: 
 
@@ -51,46 +54,62 @@ show ela suprised1 at carrera_panico
 with dissolve
     
 ela "¡¡AAAAAAAAAA!!" with hpunch
+ela "Donde, donde , donde esta"
+show ela confused2 
+ela "Lo habra agarrarado clae?"
+ela "Iría a preguntarle pero de seguro esta ocupada\nMejor sigo buscando en otra parte"
+ela "Y si busco dentro del armario"
+play music "audio/musica/Rainy Morning.mp3"
 hide ela suprised1
 
 show ela uniforme_happy
 with fade
 ela "¡Por fin encontré mi uniforme!"
 
+label escena_claire:
 scene sala2 
 with fade
 show clae_loca2
 with dissolve
-clae "jojojjojo"
+$ desbloquear("claire")
+clae "JOJOJOJO"
 clae "Mira quien se ha levantado"
-clae "y yo pensando que no te ivas a lenvantar"
-p "que fastidio"
+clae "y yo pensando que no te ibas a lenvantar"
+p    " Que fastidio estar otro dia con [nombre_prota]"
 hide clae_loca2
+$ renpy.end_replay()
 
 
 show ela uniforme_happy
 with fade
-ela_pensando "oh, que esta claire aqui"
+ela_pensando "Oh,  La Señorita Claire esta aqui"
 hide ela uniforme_happy
-
-show clae_fastidio31 at right
-show ela uniforme_abrazando1 at left
-clae "aaaaaa"
-clae "NOOOOO,{w=1.0} NI SE TE OCURRA"
-clae "NO , YA DIJE QUE NO"
-hide clae_fastidio31
-    
 
 show ela uniforme_abrazando1 at center
 with fade
 ela "SEÑORITA CLAE, DEME UN ABRAZO"
+show clae_fastidio31 at right
+clae "NOOOOO,{w=1.0} NI SE TE OCURRA"
+
+label escena_abrazo:
+if _in_replay:
+        scene sala2
+        with fade
+
+show clae_fastidio31 at right
+show ela uniforme_abrazando1 at left
+clae "AAAAAAA"
+clae "NO , YA DIJE QUE NO"
+hide clae_fastidio31
+    
 menu:
     "Abrazar a Claire":
         $ RutaA = "Porfin"
         $ afecto_claire += 1
         $ ruta_romantica = False
 
-    "No abrazar a Claire":
+        
+    "No abrazar a Claire" if not _in_replay:
         $ RutaA = "QueMal"
         $ decisiones_malas += 1
         $ ruta_mala = True
@@ -101,7 +120,7 @@ if RutaA == "Porfin":
     ela "Por fin la abracé, señorita Claire."
 
     clae "..."
-
+    $ desbloquear("abrazo")
     jump ruta_amor
 
 else:
@@ -118,6 +137,7 @@ else:
 label ruta_amor:
 
     clae "Tal vez... no estuvo tan mal."
+    $ renpy.end_replay()
 
     menu:
         "Decirle a Claire que la amas":
